@@ -1,0 +1,17 @@
+# The static e-commerce pages of webscraper.io's public test sites.
+name: webscraper-electronics
+start_urls:
+  - https://webscraper.io/test-sites/e-commerce/static/computers/laptops
+  - https://webscraper.io/test-sites/e-commerce/static/computers/tablets
+  - https://webscraper.io/test-sites/e-commerce/static/phones/touch
+item: div.thumbnail
+fields:
+  name: {css: a.title, attr: title}
+  url: {css: a.title, attr: href}
+  price: "[itemprop=price]"
+next_page: "ul.pagination a[rel=next]"
+total_items: p.item-count  # "117 items"
+currency: USD
+decimal: "."
+requests_per_second: 1
+concurrency: 2

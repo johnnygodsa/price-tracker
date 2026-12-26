@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "price-tracker"
+version = "0.1.0"
+description = "Tracks prices and stock in online catalogues and reports what changed in Excel."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "johnnygodsa" }]
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.27",
+    "openpyxl>=3.1",
+    "protego>=0.3",
+    "pyyaml>=6",
+    "selectolax>=0.3.21",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+price-tracker = "price_tracker.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/price_tracker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "examples"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

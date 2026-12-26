@@ -1,0 +1,16 @@
+# books.toscrape.com is a public sandbox built for scraping practice.
+name: books
+start_urls:
+  - https://books.toscrape.com/
+item: article.product_pod
+fields:
+  name: {css: "h3 a", attr: title}
+  url: {css: "h3 a", attr: href}
+  price: .price_color
+  stock: .availability
+next_page: li.next a
+total_items: form.form-horizontal strong  # "1000 results"
+currency: GBP
+decimal: "."
+requests_per_second: 1
+concurrency: 2
